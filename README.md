@@ -3,7 +3,7 @@
 
 **Can a staff message change a stadium’s exit plan without overbooking the next gate or the building beyond it?** Follow one section on the football map, send a simulated radio message, and see the route update on both maps.
 
-[58-second live recording](report/Football-demo.mp4) · [Final report (PDF)](report/REPORT.pdf) · [In-person demo guide](report/DEMO.md)
+[58-second live recording](report/Football-demo.mp4) · [Final report (PDF)](report/REPORT.pdf)
 
 ![Gate B closes. The previous path is dashed red. Section WB’s new path through Gate E to Ag Arena is solid teal.](report/football-maps-1.png)
 
