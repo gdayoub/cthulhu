@@ -1,6 +1,7 @@
-#let student-name = "George Dayoub"
+#let team-lead = "George Dayoub"
+#let team-member = "Atharv Madne"
 
-#set document(title: "CTHULHU", author: student-name)
+#set document(title: "CTHULHU", author: (team-lead, team-member))
 #set page(paper: "us-letter", margin: 0.75in, numbering: "1", number-align: center)
 #set text(font: "Times New Roman", size: 11pt, weight: "regular", fill: black)
 #set par(justify: true, leading: 0.65em)
@@ -22,7 +23,8 @@
   #v(0.25em)
   Can a Staff Message Change a Whole Stadium’s Exit Plan?
   #v(0.6em)
-  #student-name \ (individual project, team leader) \
+  Team leader #team-lead \
+  Team member #team-member \
   Penn State, CMPSC 448
 ]
 

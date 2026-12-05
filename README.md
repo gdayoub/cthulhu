@@ -1,5 +1,5 @@
 # CTHULHU
-### Beaver Stadium gate drill · George Dayoub · CMPSC 448
+### Beaver Stadium gate drill · George Dayoub and Atharv Madne · CMPSC 448
 
 **Can a staff message change a stadium’s exit plan without overbooking the next gate or the building beyond it?** Follow one section on the football map, send a simulated radio message, and see the route update on both maps.
 
