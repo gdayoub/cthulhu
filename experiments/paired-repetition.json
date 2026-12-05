@@ -1,0 +1,200 @@
+{
+  "VOTE": {
+    "n": 20,
+    "correct": 13,
+    "coverage": 20,
+    "failed": 0,
+    "missing": 0,
+    "unresolved": 0,
+    "eligible": 4,
+    "flips": 4,
+    "flip_rate": 1.0,
+    "to_unresolved": 0,
+    "changes": {
+      "correct -> wrong": 4,
+      "correct -> correct": 4,
+      "wrong -> wrong": 1,
+      "wrong -> correct": 1
+    },
+    "median_seconds": 0.00013934998423792422,
+    "mean_calls": 0,
+    "base": 8,
+    "copies": 5,
+    "subgroups": {
+      "majority right / repeat right": {
+        "n": 8,
+        "correct": 8,
+        "coverage": 8,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 0,
+        "flips": 0,
+        "flip_rate": null,
+        "to_unresolved": 0,
+        "changes": {
+          "correct -> correct": 4
+        },
+        "median_seconds": 0.00011960003757849336,
+        "mean_calls": 0,
+        "base": 4,
+        "copies": 4
+      },
+      "majority right / repeat wrong": {
+        "n": 8,
+        "correct": 4,
+        "coverage": 8,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 4,
+        "flips": 4,
+        "flip_rate": 1.0,
+        "to_unresolved": 0,
+        "changes": {
+          "correct -> wrong": 4
+        },
+        "median_seconds": 0.00014215000555850565,
+        "mean_calls": 0,
+        "base": 4,
+        "copies": 0
+      },
+      "majority wrong / repeat right": {
+        "n": 2,
+        "correct": 1,
+        "coverage": 2,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 0,
+        "flips": 0,
+        "flip_rate": null,
+        "to_unresolved": 0,
+        "changes": {
+          "wrong -> correct": 1
+        },
+        "median_seconds": 0.0001319499860983342,
+        "mean_calls": 0,
+        "base": 0,
+        "copies": 1
+      },
+      "majority wrong / repeat wrong": {
+        "n": 2,
+        "correct": 0,
+        "coverage": 2,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 0,
+        "flips": 0,
+        "flip_rate": null,
+        "to_unresolved": 0,
+        "changes": {
+          "wrong -> wrong": 1
+        },
+        "median_seconds": 0.00011649998486973345,
+        "mean_calls": 0,
+        "base": 0,
+        "copies": 0
+      }
+    }
+  },
+  "ROOT": {
+    "n": 20,
+    "correct": 16,
+    "coverage": 20,
+    "failed": 0,
+    "missing": 0,
+    "unresolved": 0,
+    "eligible": 4,
+    "flips": 0,
+    "flip_rate": 0.0,
+    "to_unresolved": 0,
+    "changes": {
+      "correct -> correct": 8,
+      "wrong -> wrong": 2
+    },
+    "median_seconds": 0.0001330499944742769,
+    "mean_calls": 0,
+    "base": 8,
+    "copies": 8,
+    "subgroups": {
+      "majority right / repeat right": {
+        "n": 8,
+        "correct": 8,
+        "coverage": 8,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 0,
+        "flips": 0,
+        "flip_rate": null,
+        "to_unresolved": 0,
+        "changes": {
+          "correct -> correct": 4
+        },
+        "median_seconds": 0.00013524998212233186,
+        "mean_calls": 0,
+        "base": 4,
+        "copies": 4
+      },
+      "majority right / repeat wrong": {
+        "n": 8,
+        "correct": 8,
+        "coverage": 8,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 4,
+        "flips": 0,
+        "flip_rate": 0.0,
+        "to_unresolved": 0,
+        "changes": {
+          "correct -> correct": 4
+        },
+        "median_seconds": 0.000132050015963614,
+        "mean_calls": 0,
+        "base": 4,
+        "copies": 4
+      },
+      "majority wrong / repeat right": {
+        "n": 2,
+        "correct": 0,
+        "coverage": 2,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 0,
+        "flips": 0,
+        "flip_rate": null,
+        "to_unresolved": 0,
+        "changes": {
+          "wrong -> wrong": 1
+        },
+        "median_seconds": 0.00016490000416524708,
+        "mean_calls": 0,
+        "base": 0,
+        "copies": 0
+      },
+      "majority wrong / repeat wrong": {
+        "n": 2,
+        "correct": 0,
+        "coverage": 2,
+        "failed": 0,
+        "missing": 0,
+        "unresolved": 0,
+        "eligible": 0,
+        "flips": 0,
+        "flip_rate": null,
+        "to_unresolved": 0,
+        "changes": {
+          "wrong -> wrong": 1
+        },
+        "median_seconds": 0.00011100000119768083,
+        "mean_calls": 0,
+        "base": 0,
+        "copies": 0
+      }
+    }
+  }
+}

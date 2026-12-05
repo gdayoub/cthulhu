@@ -1,0 +1,5 @@
+Method,Correct,Abstain,Errors,Median seconds,Calls
+VOTE,3/4 (75%),0,0,<0.001,0
+ROOT,4/4 (100%),0,0,<0.001,0
+SOLO,3/4 (75%),0,0,55.7,4
+TEAM,3/4 (75%),1,0,193.1,12

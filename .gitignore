@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.streamlit/secrets.toml
+beaver_runs/football/history/
+beaver_runs/football/practice/
+test-results/

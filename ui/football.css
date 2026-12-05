@@ -1,0 +1,727 @@
+/* Scoped to the football drill. Static chart and earlier experiments keep their layouts. */
+#ops.football {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  background: #0c1017;
+  color: #eaf0f8;
+  font:
+    15px/1.42 'Segoe UI',
+    Arial,
+    sans-serif;
+}
+.football .fbShell {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 8% 0, #30182167, transparent 40%), #0c1017;
+}
+.fbTop,
+.fbLead,
+.fbWho,
+.fbTitle,
+.fbDispatchHead,
+.fbMapTitle,
+.fbMapKey,
+.fbTray,
+.fbFormRow {
+  display: flex;
+  align-items: center;
+}
+.fbTop {
+  height: 61px;
+  padding: 0 clamp(16px, 3.5vw, 60px);
+  gap: 18px;
+  border-bottom: 1px solid #303542;
+  background: #10131b;
+}
+.fbTop .brand {
+  gap: 9px;
+  margin: 0;
+}
+.fbTop .brand > svg {
+  height: 36px;
+  width: 36px;
+}
+.fbTop .brand div {
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+.fbTop .brand small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.fbMode {
+  font-size: 12px;
+  color: #ffb4bf;
+  background: #37202a;
+  border: 1px solid #5b3340;
+  padding: 4px 9px;
+  border-radius: 99px;
+}
+.fbBody {
+  max-width: 1720px;
+  margin: auto;
+  padding: clamp(15px, 1.65vw, 27px) clamp(16px, 3.5vw, 60px) 18px;
+}
+.fbLead,
+.fbWho,
+.fbTitle,
+.fbDispatchHead,
+.fbMapTitle {
+  justify-content: space-between;
+  gap: 12px;
+}
+.fbLead {
+  margin-bottom: 18px;
+}
+.fbLead h1 {
+  font-size: clamp(27px, 2.65vw, 42px);
+  margin: 2px 0 3px;
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -1.3px;
+}
+.fbLead p,
+.fbSafety,
+.fbCaption,
+.fbDeskNote,
+.fbLeg small,
+.fbMapKey,
+.fbCounts small,
+.fbDispatchHead > span:last-child {
+  color: #aebdcd;
+}
+.fbMicro {
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 1.45px;
+  color: #a8b8ca;
+}
+.fbCrimson,
+.fbDispatchHead .fbMicro {
+  color: #ff8b9f;
+}
+.fbCounts {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 0 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.fbCounts b {
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  color: #eff6ff;
+}
+.fbCounts small {
+  font-size: 12px;
+}
+.fbRoute {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) 28px minmax(140px, 0.87fr) 28px minmax(200px, 1.5fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px 12px;
+  border: 1px solid #344350;
+  border-radius: 11px 11px 0 0;
+  background: linear-gradient(108deg, #19202b, #14202a);
+}
+.fbLeg {
+  min-width: 0;
+}
+.fbLeg strong,
+.fbLeg label {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: clamp(20px, 1.8vw, 30px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.55px;
+}
+.fbLeg label {
+  gap: 8px;
+}
+.fbLeg label i {
+  width: 10px;
+  height: 10px;
+  background: var(--sw);
+  border-radius: 3px;
+}
+.fbLeg select {
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: 650;
+  letter-spacing: inherit;
+  max-width: calc(100% - 18px);
+  min-width: 76px;
+  border: 0;
+  border-bottom: 1px dotted #7e91a9;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.2;
+  color: #fff;
+  padding: 0 3px 1px;
+}
+.fbLeg small {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.fbArrow {
+  font-size: 26px;
+  color: #75938f;
+}
+.fbDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: #e2b76e;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 3px 2px 0;
+}
+.fbDot.open {
+  background: #59d4b1;
+}
+.fbDot.closed,
+.fbDot.full {
+  background: #ff7a8f;
+}
+.fbImpact {
+  padding: 7px 22px;
+  background: #18202a;
+  border: 1px solid #344350;
+  border-top: 0;
+  border-radius: 0 0 11px 11px;
+  font-size: 13px;
+  color: #c9d6e5;
+}
+.fbImpact.moved {
+  background: #2b1c29;
+  border-color: #563444;
+  color: #ffd1d9;
+}
+.fbGrid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 27%);
+  gap: 16px;
+  align-items: start;
+}
+.fbMapsSide {
+  overflow: hidden;
+  border: 1px solid #34404f;
+  border-radius: 10px;
+  background: #121923;
+  min-width: 0;
+}
+.fbMaps {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 1px;
+  background: #34404f;
+}
+.fbMap {
+  min-width: 0;
+  background: #101923;
+  overflow: hidden;
+}
+.fbMapTitle {
+  padding: 11px 13px;
+  background: #151d28;
+  border-bottom: 1px solid #293543;
+}
+.fbMapTitle strong {
+  font-size: 15px;
+  font-weight: 630;
+}
+.fbMapArt {
+  height: clamp(235px, 21vw, 390px);
+  background: radial-gradient(ellipse at 50% 50%, #1a2933, #101822);
+}
+.fbMapArt .scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+  text-anchor: middle;
+  touch-action: auto;
+}
+.fbMapArt .scene .trace.current .routeEdge {
+  stroke-width: 14;
+}
+.fbMapArt .scene .trace.current .routeCore {
+  stroke-width: 7;
+}
+.fbMapArt .trace.former .routeCore {
+  stroke-width: 7;
+}
+.fbCaption {
+  font-size: 11px;
+  padding: 6px 12px 9px;
+  text-align: center;
+  background: #101923;
+}
+.fbMapKey {
+  min-height: 38px;
+  gap: 16px;
+  padding: 7px 12px;
+  font-size: 12px;
+  border-top: 1px solid #293543;
+}
+.fbMapKey span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fbMapKey i {
+  height: 3px;
+  width: 22px;
+  background: #55eed3;
+  border-radius: 1px;
+}
+.fbMapKey .old {
+  height: 0;
+  background: none;
+  border-top: 3px dashed #ff778a;
+  border-radius: 0;
+}
+.fbMapKey button {
+  margin-left: auto;
+  font-size: 12px;
+  color: #d6e9ff;
+}
+.fbPanel {
+  border: 1px solid #49303b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #181922;
+}
+.fbDispatch {
+  padding: clamp(14px, 1.25vw, 22px);
+}
+.fbDispatchHead > span:last-child {
+  font-size: 11px;
+}
+.fbDispatch h2 {
+  margin: 8px 0 11px;
+  font-size: clamp(20px, 1.6vw, 27px);
+  font-weight: 660;
+  letter-spacing: -0.6px;
+}
+.fbQuote {
+  padding: 9px 12px;
+  border-left: 2px solid #f4738a;
+  background: #24202b;
+  border-radius: 0 4px 4px 0;
+}
+.fbQuote small,
+.fbCheck small,
+.fbWho span {
+  color: #b3c2d4;
+  font-size: 12px;
+}
+.fbQuote p {
+  font-size: 15px;
+  color: #e4eaf2;
+  line-height: 1.4;
+  margin: 3px 0 0;
+}
+.fbBtn,
+.fbMini,
+.fbRecord {
+  border: 1px solid #3b4756;
+  border-radius: 6px;
+  color: #e8eff8;
+  background: #18212b;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+.fbMini {
+  padding: 4px 8px;
+  min-height: 26px;
+}
+.fbMapTitle .fbMini::after {
+  content: 'Expand';
+  font-size: 11px;
+}
+.fbTopLink,
+.fbText,
+.fbWrite {
+  color: #cedcec;
+  font-size: 13px;
+}
+.fbSend,
+.fbWrite {
+  width: 100%;
+  border-radius: 6px;
+  font-weight: 625;
+  min-height: 37px;
+}
+.fbSend {
+  background: #ac2846;
+  color: #fff;
+  border: 1px solid #d7536d;
+  justify-content: space-between;
+  padding: 9px 13px;
+  margin-top: 12px;
+}
+.fbSend:hover {
+  background: #c03754;
+}
+.fbWrite {
+  border: 1px solid #414653;
+  background: #21242e;
+  margin-top: 7px;
+}
+.fbDeskNote {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+.fbResult {
+  padding: 10px 16px;
+  border-top: 1px solid #3b333d;
+  background: #171e26;
+}
+.fbResult .fbMicro {
+  color: #86dac7;
+}
+.fbResult p {
+  font-size: 12px;
+  margin: 3px 0;
+}
+.fbText {
+  color: #9bd8ff;
+  font-size: 12px;
+}
+.fbTray {
+  gap: 8px;
+  margin: 14px 0 10px;
+  flex-wrap: wrap;
+}
+.fbTrayBtn {
+  border: 1px solid #34414e;
+  border-radius: 5px;
+  padding: 6px 11px;
+  background: #151c25;
+  color: #d7e1ee;
+  font-size: 12.5px;
+}
+.fbSafety {
+  font-size: 12px;
+}
+.fbSafety b {
+  color: #e0e6ef;
+}
+.fbShell .fbWait,
+.fbError {
+  padding: 12px 15px;
+  border-radius: 7px;
+  background: #302531;
+  margin-top: 12px;
+  color: #ffd6e3;
+}
+.fbError .fbBtn {
+  margin-top: 8px;
+}
+.fbShade {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  background: #030811c9;
+  backdrop-filter: blur(3px);
+}
+.fbDialog {
+  width: min(650px, 100%);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #475468;
+  border-radius: 12px;
+  background: #151b25;
+  box-shadow: 0 20px 70px #0009;
+}
+.fbDialog.wide {
+  width: min(1040px, 100%);
+}
+.fbDialog.wide .fbMapArt {
+  height: min(62dvh, 660px);
+}
+.fbDialog h2 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.fbDialog h3 {
+  margin: 16px 0 7px;
+  font-size: 15px;
+}
+.fbDialog p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c7d2df;
+  margin: 8px 0;
+}
+.fbDialog .fbTitle {
+  margin-bottom: 12px;
+}
+.fbDialog label {
+  display: block;
+  color: #dce6f0;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.fbDialog input,
+.fbDialog select,
+.fbDialog textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #435166;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-top: 4px;
+  background: #0d141e;
+  color: #f2f7fc;
+  font-size: 15px;
+  font-weight: 400;
+}
+.fbDialog textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.fbFormRow {
+  gap: 10px;
+}
+.fbFormRow label {
+  flex: 1;
+}
+.fbCheck {
+  padding: 9px 11px;
+  border-left: 2px solid #53687e;
+  margin: 8px 0;
+  background: #192331;
+}
+.fbCheck small {
+  display: block;
+  margin-top: 3px;
+}
+.fbCheck p {
+  margin: 3px 0;
+}
+.fbTable th,
+.fbTable td {
+  padding: 6px 5px;
+}
+.fbTable .marked {
+  background: #353244;
+}
+.fbWho {
+  padding: 6px 0;
+}
+.fbRecord {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 5px 0;
+}
+.fbReveal {
+  margin-top: 12px;
+}
+.fbDialog summary {
+  padding: 6px 0;
+  cursor: pointer;
+  color: #b9ddff;
+}
+.fbDialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 350px;
+  overflow: auto;
+  background: #0b111a;
+  padding: 10px;
+  font-size: 11px;
+}
+.fbMapArt .scene {
+  position: static;
+  --path: #55eed3;
+}
+.fbMapArt .trace,
+.fbMapArt .seat text {
+  pointer-events: none;
+}
+.fbMapArt .seat {
+  cursor: pointer;
+}
+.fbProof {
+  font-size: 13px;
+  color: #ffd5dd;
+  text-align: left;
+  display: inline;
+  white-space: normal;
+}
+.fbProof:hover {
+  text-decoration: underline;
+}
+.fbEffect {
+  margin-left: 12px;
+  color: #cbd7e4;
+  font-size: 12px;
+}
+@media (min-width: 1650px) {
+  .fbGrid {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+}
+@media (max-width: 1020px) {
+  .fbGrid {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+  .fbMaps {
+    grid-template-columns: 1.12fr 1fr;
+  }
+  .fbBody {
+    padding-inline: 16px;
+  }
+  .fbTop {
+    padding-inline: 16px;
+  }
+  .fbMapArt {
+    height: 220px;
+  }
+  .fbCaption {
+    font-size: 10px;
+  }
+  .fbMapTitle {
+    padding: 8px;
+  }
+  .fbMapTitle strong {
+    font-size: 13px;
+  }
+  .fbMapTitle .fbMini::after {
+    content: none;
+  }
+}
+@media (max-width: 780px) {
+  .fbGrid {
+    grid-template-columns: 1fr;
+  }
+  .fbRoute {
+    grid-template-columns: minmax(90px, 0.8fr) 10px minmax(94px, 0.8fr) 10px minmax(110px, 1.3fr);
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .fbArrow {
+    font-size: 17px;
+  }
+  .fbLeg strong,
+  .fbLeg label {
+    font-size: 17px;
+  }
+  .fbLeg .fbMicro {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+  .fbLead {
+    gap: 10px;
+  }
+  .fbLead p {
+    font-size: 13px;
+  }
+  .fbCounts {
+    font-size: 11px;
+    gap: 0 5px;
+  }
+  .fbMapArt {
+    height: clamp(175px, 35vw, 260px);
+  }
+  .fbPanel {
+    max-width: none;
+  }
+  .fbTop {
+    gap: 8px;
+  }
+  .fbTopLink {
+    font-size: 12px;
+  }
+  .fbTop .brand div {
+    font-size: 16px;
+  }
+  .fbTop .brand > svg {
+    width: 27px;
+  }
+  .fbMode {
+    font-size: 10px;
+  }
+  .fbBody {
+    padding: 13px;
+  }
+  .fbCaption {
+    min-height: 30px;
+  }
+  .fbMapKey {
+    gap: 9px;
+  }
+}
+@media (max-width: 520px) {
+  .fbLead {
+    align-items: start;
+  }
+  .fbCounts {
+    display: none;
+  }
+  .fbMode {
+    padding: 2px 6px;
+  }
+  .fbTop {
+    padding: 0 10px;
+    gap: 7px;
+    height: 53px;
+  }
+  .fbTop .fbBtn {
+    padding: 4px 6px;
+  }
+  .fbLeg small {
+    font-size: 10px;
+  }
+  .fbMaps {
+    grid-template-columns: 1fr;
+  }
+  .fbMapArt {
+    height: 205px;
+  }
+  .fbMap.out .fbMapArt {
+    height: 178px;
+  }
+  .fbMapsSide {
+    order: 0;
+  }
+  .fbMapKey {
+    flex-wrap: wrap;
+  }
+  .fbCaption {
+    min-height: auto;
+  }
+  .fbGrid {
+    gap: 10px;
+  }
+  .fbImpact {
+    padding: 6px 10px;
+  }
+  .fbLeg select {
+    min-width: 52px;
+  }
+  .fbRoute {
+    grid-template-columns: minmax(65px, 0.7fr) 9px minmax(61px, 0.65fr) 9px minmax(95px, 1.2fr);
+  }
+  .fbLeg .fbMicro {
+    letter-spacing: 0.2px;
+    font-size: 8px;
+  }
+}
+.football .scaleMark { display: none; }

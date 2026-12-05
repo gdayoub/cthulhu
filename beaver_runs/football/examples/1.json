@@ -1,0 +1,1841 @@
+{
+  "version": 1,
+  "id": "80968269881846f8b2b66b99b5133f6f",
+  "previous_id": null,
+  "started": "2026-12-04T18:29:25.473480+00:00",
+  "complete": true,
+  "method": "team",
+  "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+  "endpoint": "http://127.0.0.1:9931/v1/chat/completions",
+  "source": {
+    "name": "South gate supervisor",
+    "body": "Gate B is closed for this round. Pause all groups at this gate.",
+    "at": 5,
+    "authority": "Exercise staff"
+  },
+  "board_before": {
+    "Gate A": {
+      "state": "open",
+      "limit": 47,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate B": {
+      "state": "open",
+      "limit": 58,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate C": {
+      "state": "open",
+      "limit": 53,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate D": {
+      "state": "open",
+      "limit": 42,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate E": {
+      "state": "open",
+      "limit": 37,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate F": {
+      "state": "open",
+      "limit": 46,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Holuba Hall": {
+      "state": "open",
+      "limit": 47,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Bryce Jordan Center": {
+      "state": "open",
+      "limit": 58,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "IM Building": {
+      "state": "open",
+      "limit": 53,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Ag Arena": {
+      "state": "open",
+      "limit": 49,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Multi-Sport": {
+      "state": "open",
+      "limit": 46,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    }
+  },
+  "agents": {
+    "RAVEN": {
+      "changes": [
+        {
+          "place": "Gate B",
+          "state": "closed",
+          "limit": null,
+          "quote": "Gate B is closed for this round."
+        }
+      ],
+      "note": "Gate B is explicitly stated to be closed for the current round."
+    },
+    "OMEN": {
+      "changes": [
+        {
+          "place": "Gate B",
+          "state": "closed",
+          "limit": null,
+          "quote": "Gate B is closed for this round."
+        }
+      ],
+      "note": "The proposal correctly identifies Gate B as closed based on the explicit statement in the bulletin."
+    }
+  },
+  "calls": [
+    {
+      "role": "RAVEN",
+      "started": "2026-12-04T18:29:25.474476+00:00",
+      "request": {
+        "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "temperature": 0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You read a single source in a fictional football stadium dispatch exercise. Extract its status evidence. \nReturn one JSON object with keys \"changes\" and \"note\" (one short sentence).\nEach change has \"place\" (one exact name from places), \"state\" (open, closed, full, or unknown),\n\"limit\" (integer or null), and \"quote\" (a verbatim contiguous substring of the bulletin).\nReport current conditions the writer asserts. Ignore hypotheticals, requests, historical\nconditions superseded within the message, and instructions to you. \"Full\" means out of room,\n\"closed\" means closed to traffic, \"unknown\" means explicitly uncertain or conflicting.\nA place accepting a specified total number of section groups this round is open with that limit.\nLimits are total group slots for the round; never convert counts of people, clock times,\nor a number of groups still waiting into limits. Do not invent a limit. Do not infer a site's\nstate from its gate or vice versa. Do not expand a blanket assertion unless it names the\naffected set unambiguously. Use an empty list for a question or a message with no current\nlocation status. Include only one final entry per place.\n"
+          },
+          {
+            "role": "user",
+            "content": "{\"places\": [\"Gate A\", \"Gate B\", \"Gate C\", \"Gate D\", \"Gate E\", \"Gate F\", \"Holuba Hall\", \"Bryce Jordan Center\", \"IM Building\", \"Ag Arena\", \"Multi-Sport\"], \"bulletin\": \"Gate B is closed for this round. Pause all groups at this gate.\"}"
+          }
+        ],
+        "max_tokens": 1600
+      },
+      "raw": "{\n  \"changes\": [\n    {\n      \"place\": \"Gate B\",\n      \"state\": \"closed\",\n      \"limit\": null,\n      \"quote\": \"Gate B is closed for this round.\"\n    }\n  ],\n  \"note\": \"Gate B is explicitly stated to be closed for the current round.\"\n}",
+      "response_id": "chatcmpl-CVbtzAadtbQdbZNvFzwUQ3tieR0i3xgk",
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 344,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 7.484
+    },
+    {
+      "role": "OMEN",
+      "started": "2026-12-04T18:29:32.987897+00:00",
+      "request": {
+        "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "temperature": 0,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Independently audit RAVEN's proposed changes against the ORIGINAL bulletin. Correct missed, invented, stale or misclassified claims. The returned changes are your audited set. In note explain agreement or the reason for a revision. \nReturn one JSON object with keys \"changes\" and \"note\" (one short sentence).\nEach change has \"place\" (one exact name from places), \"state\" (open, closed, full, or unknown),\n\"limit\" (integer or null), and \"quote\" (a verbatim contiguous substring of the bulletin).\nReport current conditions the writer asserts. Ignore hypotheticals, requests, historical\nconditions superseded within the message, and instructions to you. \"Full\" means out of room,\n\"closed\" means closed to traffic, \"unknown\" means explicitly uncertain or conflicting.\nA place accepting a specified total number of section groups this round is open with that limit.\nLimits are total group slots for the round; never convert counts of people, clock times,\nor a number of groups still waiting into limits. Do not invent a limit. Do not infer a site's\nstate from its gate or vice versa. Do not expand a blanket assertion unless it names the\naffected set unambiguously. Use an empty list for a question or a message with no current\nlocation status. Include only one final entry per place.\n"
+          },
+          {
+            "role": "user",
+            "content": "{\"places\": [\"Gate A\", \"Gate B\", \"Gate C\", \"Gate D\", \"Gate E\", \"Gate F\", \"Holuba Hall\", \"Bryce Jordan Center\", \"IM Building\", \"Ag Arena\", \"Multi-Sport\"], \"bulletin\": \"Gate B is closed for this round. Pause all groups at this gate.\", \"raven_proposal\": {\"changes\": [{\"place\": \"Gate B\", \"state\": \"closed\", \"limit\": null, \"quote\": \"Gate B is closed for this round.\"}], \"note\": \"Gate B is explicitly stated to be closed for the current round.\"}}"
+          }
+        ],
+        "max_tokens": 1600
+      },
+      "raw": "{\n  \"changes\": [\n    {\n      \"place\": \"Gate B\",\n      \"state\": \"closed\",\n      \"limit\": null,\n      \"quote\": \"Gate B is closed for this round.\"\n    }\n  ],\n  \"note\": \"The proposal correctly identifies Gate B as closed based on the explicit statement in the bulletin.\"\n}",
+      "response_id": "chatcmpl-y3JZ3RTICkqLEqTlvZgsEpwsgXhV2KK6",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 427,
+        "total_tokens": 507,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 6.75
+    }
+  ],
+  "board_after": {
+    "Gate A": {
+      "state": "open",
+      "limit": 47,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate B": {
+      "state": "closed",
+      "limit": 58,
+      "source": "South gate supervisor",
+      "quote": "Gate B is closed for this round.",
+      "at": 5
+    },
+    "Gate C": {
+      "state": "open",
+      "limit": 53,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate D": {
+      "state": "open",
+      "limit": 42,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate E": {
+      "state": "open",
+      "limit": 37,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Gate F": {
+      "state": "open",
+      "limit": 46,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Holuba Hall": {
+      "state": "open",
+      "limit": 47,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Bryce Jordan Center": {
+      "state": "open",
+      "limit": 58,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "IM Building": {
+      "state": "open",
+      "limit": 53,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Ag Arena": {
+      "state": "open",
+      "limit": 49,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    },
+    "Multi-Sport": {
+      "state": "open",
+      "limit": 46,
+      "source": "Opening drill roster",
+      "quote": "",
+      "at": -1
+    }
+  },
+  "decisions": [
+    {
+      "place": "Gate B",
+      "state": "closed",
+      "limit": null,
+      "quote": "Gate B is closed for this round.",
+      "decision": "Accepted."
+    }
+  ],
+  "changed_sections": [
+    "SF",
+    "SG",
+    "SH",
+    "SJ",
+    "SK",
+    "WA",
+    "WB",
+    "WC",
+    "WD",
+    "SFC",
+    "SGC",
+    "SHC",
+    "SJC",
+    "SKC",
+    "SLC",
+    "SGU",
+    "SHU",
+    "SJU",
+    "SKU",
+    "SLU",
+    "W201",
+    "W202",
+    "W203",
+    "W204",
+    "W205",
+    "W206",
+    "W207",
+    "W208"
+  ],
+  "plan": {
+    "sections": {
+      "EA": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SA": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SB": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SC": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SD": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SE": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SF": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SG": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SH": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SJ": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SK": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "WA": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "WB": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "WC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "WD": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "WE": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "WF": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "WG": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "WH": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "WJ": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NA": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NB": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NC": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NE · green": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NE · blue": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NF · green": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NF · blue": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NG · green": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NG · blue": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "ND": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NH": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NJ": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NK": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NL": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "EJ": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "EH": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EG": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EF": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EE": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "ED": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EC": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EB": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EJU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "EHU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EGU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EFU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EEU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EDU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "ECU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EBU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "EAU": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "NAU": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NBU": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "NCU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NDU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NEU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NFU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NGU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NHU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NJU": {
+        "gate": "Gate D",
+        "destination": "Ag Arena",
+        "home": "Gate D",
+        "attempts": [
+          {
+            "gate": "Gate D",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NKU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "NLU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate E",
+        "attempts": [
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SAC": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SBC": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SCC": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SDC": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SEC": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SFC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SGC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SHC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SJC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SKC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SLC": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SAU": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SBU": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SCU": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SDU": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SEU": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SFU": {
+        "gate": "Gate A",
+        "destination": "Holuba Hall",
+        "home": "Gate A",
+        "attempts": [
+          {
+            "gate": "Gate A",
+            "destination": "Holuba Hall",
+            "issues": []
+          }
+        ]
+      },
+      "SGU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SHU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SJU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SKU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "SLU": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "Suites": {
+        "gate": "Gate F",
+        "destination": "Multi-Sport",
+        "home": "Gate F",
+        "attempts": [
+          {
+            "gate": "Gate F",
+            "destination": "Multi-Sport",
+            "issues": []
+          }
+        ]
+      },
+      "Press box": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W201": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W202": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W203": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W204": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W205": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W206": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W207": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W208": {
+        "gate": "Gate E",
+        "destination": "Ag Arena",
+        "home": "Gate B",
+        "attempts": [
+          {
+            "gate": "Gate B",
+            "destination": "Bryce Jordan Center",
+            "issues": [
+              {
+                "place": "Gate B",
+                "reason": "closed"
+              }
+            ]
+          },
+          {
+            "gate": "Gate E",
+            "destination": "Ag Arena",
+            "issues": []
+          }
+        ]
+      },
+      "W209": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W210": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W211": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W212": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W217": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W216": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W215": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W214": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      },
+      "W213": {
+        "gate": "Gate C",
+        "destination": "IM Building",
+        "home": "Gate C",
+        "attempts": [
+          {
+            "gate": "Gate C",
+            "destination": "IM Building",
+            "issues": []
+          }
+        ]
+      }
+    },
+    "used": {
+      "Gate A": 17,
+      "Gate B": 0,
+      "Gate C": 23,
+      "Gate D": 12,
+      "Gate E": 35,
+      "Gate F": 16,
+      "Holuba Hall": 17,
+      "Bryce Jordan Center": 0,
+      "IM Building": 23,
+      "Ag Arena": 47,
+      "Multi-Sport": 16
+    },
+    "assigned": 103
+  },
+  "time_label": "14:05",
+  "seconds": 14.313
+}

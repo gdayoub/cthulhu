@@ -1,0 +1,91 @@
+{
+  "case_id": "C-001",
+  "question": "How many people had been evacuated from Northbridge Terminal by 08:30 local time?",
+  "cutoff": "2026-04-12T08:30:00-04:00",
+  "unit": "people",
+  "assumptions": "Everyone took the same route and was counted once at each station. In this simulation each uncited account is independent. All claims refer to 08:30.",
+  "reports": [
+    {
+      "report_id": "A",
+      "source": "Harbor Dispatch",
+      "published_at": "2026-04-12T08:31:00-04:00",
+      "text": "Our desk estimates 500 people had evacuated by 08:30.",
+      "cites": []
+    },
+    {
+      "report_id": "B",
+      "source": "City Wire",
+      "published_at": "2026-04-12T08:33:00-04:00",
+      "text": "Harbor Dispatch puts the 08:30 total at 500.",
+      "cites": [
+        "A"
+      ]
+    },
+    {
+      "report_id": "C",
+      "source": "Morning Ledger",
+      "published_at": "2026-04-12T08:34:00-04:00",
+      "text": "Harbor Dispatch estimates five hundred departures by half past eight.",
+      "cites": [
+        "A"
+      ]
+    },
+    {
+      "report_id": "D",
+      "source": "Valley Radio",
+      "published_at": "2026-04-12T08:35:00-04:00",
+      "text": "City Wire reports 500 evacuees by 08:30.",
+      "cites": [
+        "B"
+      ]
+    },
+    {
+      "report_id": "E",
+      "source": "East Bulletin",
+      "published_at": "2026-04-12T08:37:00-04:00",
+      "text": "According to Morning Ledger the count reached 500 by 08:30.",
+      "cites": [
+        "C"
+      ]
+    },
+    {
+      "report_id": "F",
+      "source": "Metro Brief",
+      "published_at": "2026-04-12T08:39:00-04:00",
+      "text": "Harbor Dispatch reports that 500 had left by 08:30.",
+      "cites": [
+        "A"
+      ]
+    },
+    {
+      "report_id": "G",
+      "source": "Local Update",
+      "published_at": "2026-04-12T08:41:00-04:00",
+      "text": "Valley Radio gives an evacuation total of 500 as of 08:30.",
+      "cites": [
+        "D"
+      ]
+    },
+    {
+      "report_id": "H",
+      "source": "Exit Team",
+      "published_at": "2026-04-12T08:32:00-04:00",
+      "text": "Our independent gate count recorded 120 departures by 08:30.",
+      "cites": []
+    },
+    {
+      "report_id": "I",
+      "source": "Transport Office",
+      "published_at": "2026-04-12T08:36:00-04:00",
+      "text": "Our own boarding logs show 120 people transported by 08:30.",
+      "cites": []
+    },
+    {
+      "report_id": "J",
+      "source": "Reception Desk",
+      "published_at": "2026-04-12T08:40:00-04:00",
+      "text": "We independently registered 120 arrivals from the terminal by 08:30.",
+      "cites": []
+    }
+  ]
+}
